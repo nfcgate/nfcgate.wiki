@@ -1,4 +1,4 @@
-Filters are the active counterpart to the passive [Sink](https://github.com/malexmave/nfcgate/wiki/Sinks) system. This page serves as a documentation of the general principles behind Filters.
+Filters are the active counterpart to the passive [Sink](https://github.com/nfcgate/nfcgate/wiki/Sinks) system. This page serves as a documentation of the general principles behind Filters.
 
 ## Basic Idea
 Filters receive NFC data, do something with it, and then return a (potentially modified) piece of NFC data. They run on the same thread as the NFC code, as that code needs to wait on their results anyway before proceeding. Accordingly, filters should be as fast as possible, because they add to the delay the reader perceives and thus increase the chances of hitting some sort of timeout.
@@ -23,7 +23,7 @@ They are combined into a Filter object by passing them to the Filter class const
     (4)
     Card Reader
 
-Like [Sinks](https://github.com/malexmave/nfcgate/wiki/Sinks), Filters are managed by a management class, in this case, the `FilterManager`. New (initialized) Filter objects are added to the FilterManager using the `addCardDataFilter(Filter)` and `addHCEDataFilter(Filter)` methods.
+Like [Sinks](https://github.com/nfcgate/nfcgate/wiki/Sinks), Filters are managed by a management class, in this case, the `FilterManager`. New (initialized) Filter objects are added to the FilterManager using the `addCardDataFilter(Filter)` and `addHCEDataFilter(Filter)` methods.
 - `addHCEDataFilter(Filter)` adds the filter in positions (1) and (2) in the figure above
 - `addCardDataFilter(Filter)` adds the filter in positions (3) and (4)
 - Anticollision data gets its own function: `addAnticolDataFilter(Filter)`
