@@ -10,7 +10,7 @@ There are multiple ways to capture logs from your device:
 4. If you want to reduce the size of the log, filter by `nfc` *case insensitive*
 5. **Kill the Android NFC process** as root: `killall -9 com.android.nfc`
 6. Wait for the NFC process to restart, then reproduce your issue in NFCGate
-7. Copy the log output from the _restart_ of the NFC process until right after your issue and attach it to your bug report.
+7. Copy the log output from before the _restart_ of the NFC process until right after your issue and attach it to your bug report.
 
 ## Method 2: Using adb (Android Debug Bridge)
 
