@@ -19,7 +19,7 @@ There are multiple ways to capture logs from your device:
 3. Open a terminal or command prompt.
 4. Run the following command to start capturing logs: `adb logcat > nfcgate_log.txt`.  
  This will start saving all logs to the file `nfcgate_log.txt`.  
- Note: If you want to reduce the size of the log, filter by `nfc` *case insensitive*
+ Note: If you want to reduce the size of the log, filter by `nfc` and `xhook` *case insensitive*
 5. In another `adb shell`, **kill the Android NFC process** as root: `killall -9 com.android.nfc`
 6. Wait for the NFC process to restart, then reproduce your issue in NFCGate
 7. Press Ctrl+C in the logging shell to stop logging.
